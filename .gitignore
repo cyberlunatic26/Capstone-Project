@@ -1,0 +1,10 @@
+.env
+*.db
+notifications.log
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+env/
+seed.json
+.DS_Store
