@@ -17,23 +17,41 @@ body {
   justify-content: space-between;
   align-items: center;
   padding: 1rem 2rem;
-  background: linear-gradient(135deg, #0f172a 0%, #1e1b4b 60%, #312e81 100%);
-  color: #ffffff;
-  box-shadow: 0 4px 20px rgba(15, 23, 42, 0.18);
+  background: linear-gradient(135deg, #0f172a 0%, #1e293b 100%);
+  border-bottom: 1px solid #334155;
+  color: #f8fafc;
   flex-wrap: wrap;
   gap: 1rem;
   position: sticky;
   top: 0;
-  z-index: 10;
+  z-index: 20;
+  box-shadow: 0 4px 16px rgba(15, 23, 42, 0.15);
 }
 
 .brand {
-  font-size: 1.4rem;
+  font-size: 1.45rem;
   font-weight: 800;
   letter-spacing: -0.02em;
-  background: linear-gradient(90deg, #ffffff 0%, #a5b4fc 100%);
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  background: linear-gradient(90deg, #f8fafc 0%, #38bdf8 100%);
   -webkit-background-clip: text;
+  background-clip: text;
   -webkit-text-fill-color: transparent;
+}
+
+.brand::after {
+  content: "LIVE DESK";
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  color: #34d399;
+  -webkit-text-fill-color: #34d399;
+  background: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.35);
+  padding: 0.15rem 0.45rem;
+  border-radius: 999px;
 }
 
 #login-form {
@@ -45,23 +63,22 @@ body {
 
 #login-form input {
   padding: 0.55rem 0.85rem;
-  border: 1px solid rgba(255, 255, 255, 0.2);
-  background-color: rgba(255, 255, 255, 0.1);
-  color: #ffffff;
+  border: 1px solid #475569;
+  background-color: rgba(15, 23, 42, 0.75);
+  color: #f8fafc;
   border-radius: 0.5rem;
   font-size: 0.9rem;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
 }
 
 #login-form input::placeholder {
-  color: #cbd5e1;
+  color: #94a3b8;
 }
 
 #login-form input:focus {
   outline: none;
-  border-color: #818cf8;
-  background-color: rgba(255, 255, 255, 0.18);
-  box-shadow: 0 0 0 3px rgba(129, 140, 248, 0.25);
+  border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.22);
 }
 
 #search-form input {
@@ -70,40 +87,44 @@ body {
   padding: 0.7rem 1rem;
   border: 1px solid #cbd5e1;
   background-color: #f8fafc;
+  color: #0f172a;
   border-radius: 0.5rem;
   font-size: 0.95rem;
-  color: #0f172a;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease, background-color 0.2s ease;
+}
+
+#search-form input::placeholder {
+  color: #64748b;
 }
 
 #search-form input:focus {
   outline: none;
   background-color: #ffffff;
-  border-color: #4f46e5;
-  box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.15);
+  border-color: #0ea5e9;
+  box-shadow: 0 0 0 3px rgba(14, 165, 233, 0.18);
 }
 
 #login-form button,
 #search-form button,
 .book-btn {
   padding: 0.65rem 1.25rem;
-  background: linear-gradient(135deg, #4f46e5 0%, #2563eb 100%);
+  background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
   color: #ffffff;
   border: none;
   border-radius: 0.5rem;
-  font-size: 0.95rem;
+  font-size: 0.92rem;
   font-weight: 600;
   cursor: pointer;
   transition: transform 0.15s ease, box-shadow 0.2s ease, filter 0.2s ease;
-  box-shadow: 0 2px 8px rgba(37, 99, 235, 0.25);
+  box-shadow: 0 2px 10px rgba(14, 165, 233, 0.28);
 }
 
 #login-form button:hover,
 #search-form button:hover,
 .book-btn:hover {
   transform: translateY(-1px);
-  box-shadow: 0 6px 14px rgba(37, 99, 235, 0.35);
-  filter: brightness(1.06);
+  box-shadow: 0 6px 16px rgba(14, 165, 233, 0.4);
+  filter: brightness(1.07);
 }
 
 #login-form button:active,
@@ -113,18 +134,17 @@ body {
 }
 
 .container {
-  max-width: 1180px;
+  max-width: 1120px;
   margin: 2rem auto;
-  padding: 0 1.5rem 3rem;
+  padding: 0 1.5rem 3.5rem;
 }
 
 .search-section {
-  background: rgba(255, 255, 255, 0.92);
-  backdrop-filter: blur(10px);
-  padding: 1.5rem;
+  background-color: #ffffff;
+  padding: 1.35rem;
   border-radius: 0.85rem;
   border: 1px solid #e2e8f0;
-  box-shadow: 0 10px 25px -5px rgba(15, 23, 42, 0.06);
+  box-shadow: 0 8px 24px rgba(15, 23, 42, 0.06);
   margin-bottom: 1.75rem;
 }
 
@@ -134,18 +154,71 @@ body {
   flex-wrap: wrap;
 }
 
+/* Extreme-right floating toast at the same Y-level as the search bar; pops in & fades out */
 #message {
-  margin-top: 1rem;
-  padding: 0.6rem 0.95rem;
-  background-color: #eef2ff;
-  border-left: 4px solid #4f46e5;
-  border-radius: 0.375rem;
+  position: fixed;
+  top: 6.2rem;
+  right: 1rem;
+  z-index: 9999;
+  max-width: 300px;
+  padding: 0.75rem 1.05rem;
+  background: #0f172a;
+  color: #f8fafc;
+  border: 1px solid #334155;
+  border-left: 4px solid #38bdf8;
+  border-radius: 0.65rem;
+  box-shadow: 0 12px 28px rgba(15, 23, 42, 0.25);
   font-weight: 600;
-  font-size: 0.95rem;
-  color: #1e1b4b;
-  min-height: 2.5rem;
+  font-size: 0.86rem;
   display: flex;
   align-items: center;
+  gap: 0.55rem;
+  pointer-events: none;
+  opacity: 0;
+}
+
+#message::before {
+  content: "";
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #34d399;
+  box-shadow: 0 0 8px #34d399;
+  flex-shrink: 0;
+}
+
+#message.toast-show {
+  animation: toastPopFade 4.2s ease forwards;
+}
+
+@keyframes toastPopFade {
+  0% {
+    opacity: 0;
+    transform: translateX(24px);
+  }
+  10% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  82% {
+    opacity: 1;
+    transform: translateX(0);
+  }
+  100% {
+    opacity: 0;
+    transform: translateX(12px);
+  }
+}
+
+@keyframes cardFadeIn {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 #trip-list {
@@ -154,65 +227,65 @@ body {
   gap: 1.25rem;
 }
 
+/* Dark Code-Editor Palette on every card */
 .trip-card {
-  background-color: #ffffff;
-  border: 1px solid #e2e8f0;
-  border-top: 4px solid #4f46e5;
+  background: linear-gradient(180deg, #1e293b 0%, #0f172a 100%);
+  border: 1px solid #334155;
+  border-top: 4px solid #38bdf8;
   border-radius: 0.75rem;
   padding: 1.25rem;
   display: flex;
   flex-direction: column;
   gap: 0.55rem;
-  box-shadow: 0 4px 12px rgba(15, 23, 42, 0.04);
+  box-shadow: 0 8px 20px rgba(15, 23, 42, 0.14);
   transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  animation: cardFadeIn 0.25s ease both;
 }
 
 .trip-card:hover {
   transform: translateY(-4px);
-  box-shadow: 0 14px 28px rgba(15, 23, 42, 0.1);
-  border-top-color: #2563eb;
+  border-top-color: #7dd3fc;
+  box-shadow: 0 16px 32px rgba(15, 23, 42, 0.26);
 }
 
 .trip-card h3 {
-  font-size: 1.15rem;
+  font-size: 1.12rem;
   font-weight: 700;
-  color: #0f172a;
+  color: #f8fafc;
   letter-spacing: -0.01em;
 }
 
-/* Operator - Bus Type pill */
 .trip-card p:nth-of-type(1) {
   display: inline-block;
   align-self: flex-start;
-  font-size: 0.8rem;
+  font-size: 0.78rem;
   font-weight: 600;
-  color: #4338ca;
-  background-color: #eef2ff;
+  color: #38bdf8;
+  background-color: rgba(56, 189, 248, 0.14);
+  border: 1px solid rgba(56, 189, 248, 0.25);
   padding: 0.2rem 0.6rem;
   border-radius: 999px;
 }
 
-/* Departure timestamp */
 .trip-card p:nth-of-type(2) {
-  font-size: 0.85rem;
-  color: #64748b;
+  font-size: 0.84rem;
+  color: #94a3b8;
   font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 }
 
-/* Fare INR */
 .trip-card p:nth-of-type(3) {
-  font-size: 1.25rem;
+  font-size: 1.28rem;
   font-weight: 800;
-  color: #0f172a;
+  color: #f8fafc;
   margin-top: 0.2rem;
 }
 
-/* Seats left */
 .trip-card p:nth-of-type(4) {
-  font-size: 0.85rem;
+  font-size: 0.82rem;
   font-weight: 600;
-  color: #047857;
-  background-color: #ecfdf5;
+  color: #34d399;
+  background-color: rgba(52, 211, 153, 0.14);
+  border: 1px solid rgba(52, 211, 153, 0.25);
   padding: 0.2rem 0.6rem;
   border-radius: 0.375rem;
   align-self: flex-start;

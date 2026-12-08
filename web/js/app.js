@@ -10,6 +10,13 @@ const maxFareInput = document.getElementById("max-fare");
 const messageEl = document.getElementById("message");
 const tripListEl = document.getElementById("trip-list");
 
+function showMessage(text) {
+  messageEl.textContent = text;
+  messageEl.classList.remove("toast-show");
+  void messageEl.offsetWidth;
+  messageEl.classList.add("toast-show");
+}
+
 function renderTrips(items) {
   while (tripListEl.firstChild) {
     tripListEl.removeChild(tripListEl.firstChild);
@@ -64,7 +71,7 @@ function loadTrips(skipMessage) {
 
   if (maxFare !== "") {
     if (!/^[1-9]\d*$/.test(maxFare)) {
-      messageEl.textContent = "Max fare must be a positive whole number";
+      showMessage("Max fare must be a positive whole number");
       return;
     }
   }
@@ -74,14 +81,14 @@ function loadTrips(skipMessage) {
       if (result.ok) {
         renderTrips(result.data.items);
         if (!skipMessage) {
-          messageEl.textContent = result.data.total + " trips found";
+          showMessage(result.data.total + " trips found");
         }
       } else if (typeof result.data.detail === "string") {
-        messageEl.textContent = result.data.detail;
+        showMessage(result.data.detail);
       }
     })
     .catch(() => {
-      messageEl.textContent = "Could not reach SeatDesk";
+      showMessage("Could not reach SeatDesk");
     });
 }
 
@@ -99,13 +106,13 @@ loginForm.addEventListener("submit", (event) => {
     .then((result) => {
       if (result.status === 200 && result.data.access_token) {
         localStorage.setItem("seatdesk_token", result.data.access_token);
-        messageEl.textContent = "Logged in as " + email;
+        showMessage("Logged in as " + email);
       } else if (typeof result.data.detail === "string") {
-        messageEl.textContent = result.data.detail;
+        showMessage(result.data.detail);
       }
     })
     .catch(() => {
-      messageEl.textContent = "Could not reach SeatDesk";
+      showMessage("Could not reach SeatDesk");
     });
 });
 
@@ -118,22 +125,23 @@ tripListEl.addEventListener("click", (event) => {
   const tripId = target.getAttribute("data-trip-id");
   const token = localStorage.getItem("seatdesk_token");
   if (!token) {
-    messageEl.textContent = "Please log in first";
+    showMessage("Please log in first");
     return;
   }
 
   bookTripSeat(tripId, token)
     .then((result) => {
       if (result.status === 201) {
-        messageEl.textContent =
-          "Seat held: booking #" + result.data.id + ", INR " + result.data.amount_inr;
+        showMessage(
+          "Seat held: booking #" + result.data.id + ", INR " + result.data.amount_inr
+        );
         loadTrips(true);
       } else if (typeof result.data.detail === "string") {
-        messageEl.textContent = result.data.detail;
+        showMessage(result.data.detail);
       }
     })
     .catch(() => {
-      messageEl.textContent = "Could not reach SeatDesk";
+      showMessage("Could not reach SeatDesk");
     });
 });
 
