@@ -39,6 +39,11 @@ The `.env` file (created by copying `.env.example` to `.env`) controls the runti
 
 **Switching to PostgreSQL:** To use a PostgreSQL database instead of SQLite, set `DATABASE_URL=postgresql+psycopg://user:password@host:5432/dbname` in `.env`. Because inserting rows with explicit `id` values does not advance PostgreSQL serial sequences automatically, `load_seed.py` runs `SELECT setval(pg_get_serial_sequence('<table>', 'id'), (SELECT MAX(id) FROM <table>));` across all five tables (`users`, `routes`, `trips`, `bookings`, `ledger`) whenever `DATABASE_URL` starts with `postgresql`.
 
+**Demo Credentials (all seeded accounts use password `SeatDesk@2026`):**
+- **Operator:** `ops.manager@seatdesk.test`, `ops.lead@seatdesk.test`
+- **Conductor:** `conductor.one@seatdesk.test`, `conductor.two@seatdesk.test`
+- **Passenger:** `aarav@mail.test`, `diya@mail.test` (and 14 other `<firstname>@mail.test` accounts)
+
 ## 3. Endpoint table
 
 | Method and path | Who may call it | Success status | Failure statuses |
